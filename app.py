@@ -11,6 +11,8 @@ path, status and duration_ms. Query strings, headers and bodies are never
 logged, because they can contain tokens or personal data.
 """
 import json
+from html import escape
+from pathlib import Path
 import os
 import re
 import signal
@@ -85,7 +87,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/healthz":
             self.reply(200, "ok")
         elif path == "/":
-            self.reply(200, f"Hello from {SERVICE_NAME}")
+            page = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
+            page = page.replace("{{SERVICE_NAME}}", escape(SERVICE_NAME)).replace("{{ENVIRONMENT}}", escape(ENVIRONMENT))
+            self.reply(200, page, content_type="text/html; charset=utf-8")
         else:
             self.reply(404, "not found")
 
@@ -93,10 +97,10 @@ class Handler(BaseHTTPRequestHandler):
         """The path without its query string, which can hold tokens."""
         return getattr(self, "path", "").split("?", 1)[0]
 
-    def reply(self, status, text):
+    def reply(self, status, text, content_type="text/plain; charset=utf-8"):
         body = f"{text}\n".encode()
         self.send_response(status)
-        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)

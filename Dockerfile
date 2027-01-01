@@ -5,7 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
 WORKDIR /app
-COPY app.py .
+COPY app.py index.html ./
 
 # Run as an unprivileged user, not root.
 USER 10001:10001
