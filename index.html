@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team Bravo | Golden Path</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0b1220;color:#e8edf5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 15%,#12383b 0,transparent 48%);min-height:100vh}main{max-width:1120px;margin:auto;padding:38px 28px 64px}nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263348;padding-bottom:22px}.brand{font-weight:750;letter-spacing:.06em}.pill{border:1px solid #365f59;background:#11382f;color:#8befb7;border-radius:30px;padding:8px 14px;font-size:13px}.eyebrow{color:#66d8bd;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:700;margin-top:82px}h1{font-size:clamp(42px,7vw,80px);line-height:1.05;letter-spacing:-.055em;max-width:850px;margin:22px 0}h1 span{color:#79e1c6}.intro{color:#a5b4c9;max-width:610px;line-height:1.8;font-size:18px}.actions{display:flex;align-items:center;gap:18px;margin:30px 0 54px}a{display:inline-block;text-decoration:none;border-radius:9px;background:#78e0c5;color:#092a24;padding:13px 20px;font-weight:700}.muted{font-size:13px;color:#a5b4c9}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid #263348;border-radius:14px;padding:25px;background:#111e2dbb;min-width:0}.label{font-size:11px;letter-spacing:.14em;color:#93a5bb;text-transform:uppercase}.value{font-size:21px;font-weight:650;margin:12px 0;overflow-wrap:anywhere}.detail{font-size:13px;line-height:1.7;color:#a5b4c9}.release{color:#79e1c6}footer{border-top:1px solid #263348;margin-top:50px;padding-top:20px;color:#8293a9;font-size:12px;display:flex;gap:20px;justify-content:space-between}@media(max-width:700px){.grid{grid-template-columns:1fr}.eyebrow{margin-top:48px}footer{flex-direction:column}}
+</style>
+</head>
+<body><main>
+<nav><div class="brand">TEAM BRAVO / GOLDEN PATH</div><div class="pill">Environment: {{ENVIRONMENT}}</div></nav>
+<div class="eyebrow">Self-service developer platform</div>
+<h1>Your code.<br><span>A clear path to live.</span></h1>
+<p class="intro">One repeatable route from a service request to a running application. Built by Team Bravo, delivered through GitOps.</p>
+<div class="actions"><a href="/healthz">Check app health &rarr;</a><span class="muted">No database. No extra dependencies.</span></div>
+<section class="grid" aria-label="Deployment information">
+<div class="card"><div class="label">Service</div><div class="value">{{SERVICE_NAME}}</div><div class="detail">The application running in this environment.</div></div>
+<div class="card"><div class="label">Release</div><div class="value release">Version 2</div><div class="detail">Use this visible release label to compare dev and prod during promotion.</div></div>
+<div class="card"><div class="label">Delivery</div><div class="value">Built once. Promoted.</div><div class="detail">The platform promotes the same container image through an independently approved production PR.</div></div>
+</section>
+<footer><span>Team Bravo &middot; Production Simulation</span><span>Request &rarr; Build &rarr; GitOps &rarr; Deploy</span></footer>
+</main></body></html>

@@ -65,7 +65,19 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(self.get("/healthz"), (200, "ok\n"))
 
     def test_root_names_the_service(self):
-        self.assertEqual(self.get("/"), (200, f"Hello from {app.SERVICE_NAME}\n"))
+        status, body = self.get("/")
+        self.assertEqual(status, 200)
+        self.assertIn(app.SERVICE_NAME, body)
+        self.assertIn("Version 2", body)
+        self.assertIn("<!doctype html>", body)
+
+    def test_homepage_is_html_and_environment_is_escaped(self):
+        with mock.patch.object(app, "ENVIRONMENT", '<script>alert(1)</script>'):
+            with urllib.request.urlopen(self.base_url + "/", timeout=TIMEOUT_SECONDS) as response:
+                self.assertEqual(response.headers.get_content_type(), "text/html")
+                body = response.read().decode()
+                self.assertIn("&lt;script&gt;", body)
+                self.assertNotIn("<script>", body)
 
     def test_unknown_path_returns_404(self):
         self.assertEqual(self.get("/missing")[0], 404)
